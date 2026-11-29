@@ -28,15 +28,15 @@ class MainBottomNavBar extends StatelessWidget {
               indicatorShape: CircleBorder(),
               destinations: [
                 NavigationDestination(
-                  icon: Icon(Icons.home_outlined),
-                  selectedIcon: Icon(Icons.home),
-                  label: 'Home',
+                  icon: Icon(Icons.schedule),
+                  selectedIcon: Icon(Icons.schedule_outlined),
+                  label: 'Scheduled',
                 ),
 
                 NavigationDestination(
-                  icon: Icon(Icons.favorite_border),
-                  selectedIcon: Icon(Icons.favorite),
-                  label: 'Favorite',
+                  icon: Icon(Icons.notifications_active),
+                  selectedIcon: Icon(Icons.notifications_active_outlined),
+                  label: 'Notification',
                 ),
               ],
             ),

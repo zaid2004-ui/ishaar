@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:ishaar/core/constant/endpoint.dart';
 import 'package:ishaar/model/login/request_login.dart';
 import 'package:ishaar/model/login/response_login.dart';
+import 'package:ishaar/model/notifications/respons/respons_notification.dart';
 import 'package:ishaar/model/otp/request_otp.dart';
 import 'package:ishaar/model/otp/response_otp.dart';
 import 'package:retrofit/retrofit.dart';
@@ -17,4 +18,15 @@ abstract class ApiService {
 
   @POST(Endpoint.validateOtp)
   Future<ResponseOtp> validateOtp({@Body() required RequestOtp requestOtp});
+
+  @GET(Endpoint.notifications)
+  Future<ResponsNotification> getNotification({
+    @Query('page') required int page,
+    @Query('limit') int limit = 50,
+    @Query('search') String? search,
+    @Query('status') String? status,
+    @Query('scope') String? scope,
+    @Query('messageType') String? messageType,
+    @Query('approvalStatus') String? approvalStatus,
+  });
 }

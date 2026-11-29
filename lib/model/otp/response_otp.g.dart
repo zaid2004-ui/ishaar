@@ -12,3 +12,11 @@ ResponseOtp _$ResponseOtpFromJson(Map<String, dynamic> json) => ResponseOtp(
   token: json['token'] as String?,
   refreshToken: json['refreshToken'] as String?,
 );
+
+Map<String, dynamic> _$ResponseOtpToJson(ResponseOtp instance) =>
+    <String, dynamic>{
+      'success': instance.success,
+      'message': instance.message,
+      'token': instance.token,
+      'refreshToken': instance.refreshToken,
+    };

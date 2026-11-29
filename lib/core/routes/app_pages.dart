@@ -4,4 +4,5 @@ class AppPages {
   static const String loginSereen = 'LoginSereen';
   static const String otpScreen = 'OtpScreen';
   static const String mainScreen = 'MainScreen';
+  static const String notificationsScreen = 'NotificationsScreen';
 }

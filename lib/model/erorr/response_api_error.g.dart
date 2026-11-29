@@ -12,3 +12,10 @@ ResponseApiError _$ResponseApiErrorFromJson(Map<String, dynamic> json) =>
       message: json['message'] as String?,
       errorCode: json['errorCode'] as String?,
     );
+
+Map<String, dynamic> _$ResponseApiErrorToJson(ResponseApiError instance) =>
+    <String, dynamic>{
+      'success': instance.success,
+      'message': instance.message,
+      'errorCode': instance.errorCode,
+    };
