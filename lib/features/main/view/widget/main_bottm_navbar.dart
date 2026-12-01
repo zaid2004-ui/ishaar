@@ -20,25 +20,53 @@ class MainBottomNavBar extends StatelessWidget {
               color: Theme.of(context).colorScheme.onSurface,
             ),
 
-            NavigationBar(
-              selectedIndex: cubit.navBarIndex,
-              onDestinationSelected: (index) {
-                cubit.changeNavBarIndex(index: index);
-              },
-              indicatorShape: CircleBorder(),
-              destinations: [
-                NavigationDestination(
-                  icon: Icon(Icons.schedule),
-                  selectedIcon: Icon(Icons.schedule_outlined),
-                  label: 'Scheduled',
-                ),
+            NavigationBarTheme(
+              data: NavigationBarThemeData(
+                iconTheme: WidgetStateProperty.resolveWith((states) {
+                  if (states.contains(WidgetState.selected)) {
+                    return IconThemeData(
+                      color: Theme.of(context).colorScheme.onPrimary,
+                    );
+                  }
 
-                NavigationDestination(
-                  icon: Icon(Icons.notifications_active),
-                  selectedIcon: Icon(Icons.notifications_active_outlined),
-                  label: 'Notification',
-                ),
-              ],
+                  return IconThemeData(
+                    color: Theme.of(context).colorScheme.primary,
+                  );
+                }),
+                labelTextStyle: WidgetStateProperty.resolveWith((states) {
+                  if (states.contains(WidgetState.selected)) {
+                    return TextStyle(
+                      color: Theme.of(context).colorScheme.primary,
+                    );
+                  }
+
+                  return TextStyle(
+                    color: Theme.of(context).colorScheme.primary,
+                  );
+                }),
+              ),
+              child: NavigationBar(
+                backgroundColor: Theme.of(context).colorScheme.surface,
+                selectedIndex: cubit.navBarIndex,
+                onDestinationSelected: (index) {
+                  cubit.changeNavBarIndex(index: index);
+                },
+                indicatorColor: Theme.of(context).colorScheme.primary,
+                indicatorShape: CircleBorder(),
+                destinations: [
+                  NavigationDestination(
+                    icon: Icon(Icons.schedule),
+                    selectedIcon: Icon(Icons.schedule_outlined),
+                    label: 'Scheduled',
+                  ),
+
+                  NavigationDestination(
+                    icon: Icon(Icons.notifications_active),
+                    selectedIcon: Icon(Icons.notifications_active_outlined),
+                    label: 'Notification',
+                  ),
+                ],
+              ),
             ),
           ],
         );

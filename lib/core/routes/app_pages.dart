@@ -5,4 +5,9 @@ class AppPages {
   static const String otpScreen = 'OtpScreen';
   static const String mainScreen = 'MainScreen';
   static const String notificationsScreen = 'NotificationsScreen';
+  static const String scheduledNotificationsScreen =
+      'ScheduledNotificationsScreen';
+  static const String settingScreen = 'SettingScreen';
+  static const String themeScreen = 'ThemeScreen';
+  static const String languageScreen = 'LanguageScreen';
 }

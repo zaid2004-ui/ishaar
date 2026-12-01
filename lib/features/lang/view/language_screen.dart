@@ -33,11 +33,21 @@ class LanguageScreen extends StatelessWidget {
                   children: [
                     RadioListTile<Locale>(
                       value: const Locale('en'),
-                      title: Text('English', style: theme.textTheme.bodyMedium),
+                      title: Text(
+                        'English',
+                        style: theme.textTheme.bodyMedium!.copyWith(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
+                      ),
                     ),
                     RadioListTile<Locale>(
                       value: const Locale('ar'),
-                      title: Text('العربية', style: theme.textTheme.bodyMedium),
+                      title: Text(
+                        'العربية',
+                        style: theme.textTheme.bodyMedium!.copyWith(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
+                      ),
                     ),
                   ],
                 ),

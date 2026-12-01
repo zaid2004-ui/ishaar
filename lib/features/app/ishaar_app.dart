@@ -37,7 +37,7 @@ class IshaarApp extends StatelessWidget {
               GlobalCupertinoLocalizations.delegate,
             ],
 
-            supportedLocales: [Locale('ar'), Locale('en')],
+            supportedLocales: [Locale('en'), Locale('ar')],
 
             // Set the navigator key and route generator
             navigatorKey: AppRoutes.navigatorKey,

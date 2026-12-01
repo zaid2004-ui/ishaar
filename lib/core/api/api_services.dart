@@ -5,6 +5,7 @@ import 'package:ishaar/model/login/response_login.dart';
 import 'package:ishaar/model/notifications/respons/respons_notification.dart';
 import 'package:ishaar/model/otp/request_otp.dart';
 import 'package:ishaar/model/otp/response_otp.dart';
+import 'package:ishaar/model/shedueld_notifications/respons_sheduled_notificaions.dart';
 import 'package:retrofit/retrofit.dart';
 
 part 'api_services.g.dart';
@@ -28,5 +29,10 @@ abstract class ApiService {
     @Query('scope') String? scope,
     @Query('messageType') String? messageType,
     @Query('approvalStatus') String? approvalStatus,
+  });
+
+  @GET(Endpoint.scheduledNotifications)
+  Future<ResponsSheduledNotificaions> getScheduledNotifications({
+    @Query('page') required int page,
   });
 }

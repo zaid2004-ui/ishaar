@@ -28,7 +28,10 @@ class ThemeScreen extends StatelessWidget {
                   value: ThemeMode.system,
                   title: Text(
                     'System',
-                    style: theme.textTheme.bodyMedium?.copyWith(fontSize: 16),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontSize: 16,
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
                   ),
                 ),
               ),
@@ -41,7 +44,10 @@ class ThemeScreen extends StatelessWidget {
                   value: ThemeMode.light,
                   title: Text(
                     'Light',
-                    style: theme.textTheme.bodyMedium?.copyWith(fontSize: 16),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontSize: 16,
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
                   ),
                 ),
               ),
@@ -54,7 +60,10 @@ class ThemeScreen extends StatelessWidget {
                   value: ThemeMode.dark,
                   title: Text(
                     'Dark',
-                    style: theme.textTheme.bodyMedium?.copyWith(fontSize: 16),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontSize: 16,
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
                   ),
                 ),
               ),

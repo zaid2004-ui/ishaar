@@ -2,26 +2,16 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:ishaar/dependencies/api/api_dependency.dart';
 import 'package:ishaar/model/erorr/response_api_error.dart';
-import 'package:ishaar/model/notifications/respons/respons_notification.dart';
+import 'package:ishaar/model/shedueld_notifications/respons_sheduled_notificaions.dart';
 
 class ScheduledNotificationsUsecase {
-  Future<Either<ResponseApiError, ResponsNotification>> getNotification({
-    required int page,
-    String? search,
-    String? status,
-    String? scope,
-    String? messageType,
-    String? approvalStatus,
-  }) async {
+  Future<Either<ResponseApiError, ResponsSheduledNotificaions>>
+  getScheduledNotifications({required int page}) async {
     try {
-      final respon = await ApiDependency.apiService.getNotification(
+      final respons = await ApiDependency.apiService.getScheduledNotifications(
         page: page,
-        status: status,
-        scope: scope,
-        messageType: messageType,
-        approvalStatus: approvalStatus,
       );
-      return Right(respon);
+      return Right(respons);
     } on DioException catch (e) {
       final data = e.response?.data;
       if (data is Map<String, dynamic>) {

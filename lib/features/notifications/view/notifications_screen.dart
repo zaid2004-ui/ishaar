@@ -18,25 +18,22 @@ class NotificationsScreen extends StatelessWidget {
           padding: const EdgeInsets.all(8.0),
           // بدّل NotificationsState باسم الـ abstract class عندك
           child: BlocBuilder<CubitNotification, StateNotifications>(
-            builder: (BuildContext context, state) {
+            builder: (context, state) {
               final cubit = context.read<CubitNotification>();
 
-              Widget content;
               if (state is LoadingStateNotifications) {
-                // أول تحميل
-                content = const Center(child: CircularProgressIndicator());
-              } else if (state is ErrorStateNotifications) {
-                // فشل أول تحميل
-                content = Center(
+                return const Center(child: CircularProgressIndicator());
+              }
+
+              if (state is ErrorStateNotifications) {
+                return Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
                         state.responseApiError.message ??
                             'Something went wrong.',
-                        textAlign: TextAlign.center,
                       ),
-                      const SizedBox(height: 12),
                       ElevatedButton(
                         onPressed: () => cubit.getNotifications(),
                         child: const Text('Retry'),
@@ -44,24 +41,20 @@ class NotificationsScreen extends StatelessWidget {
                     ],
                   ),
                 );
-              } else if (cubit.dataNotification.isEmpty) {
-                content = const Center(child: Text('No notifications'));
-              } else {
-                content = ListviewNotification();
+              }
+
+              if (cubit.dataNotification.isEmpty) {
+                return const Center(child: Text('No notifications'));
               }
 
               return Column(
                 children: [
-                  //search
+                  const SizedBox(height: 5),
                   Search(),
                   const SizedBox(height: 20),
-
-                  // category (status)
                   SizedBox(height: 50, child: Category()),
                   const SizedBox(height: 10),
-
-                  // list (هو اللي بيعمل scroll)
-                  Expanded(child: content),
+                  Expanded(child: ListviewNotification()),
                 ],
               );
             },
