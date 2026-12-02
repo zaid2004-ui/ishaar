@@ -4,4 +4,5 @@ class Endpoint {
   static const String refreshToken = '/api/auth/refresh-token';
   static const String notifications = '/notifications/';
   static const String scheduledNotifications = '/scheduled-notifications/';
+  static const String approvalNotifications = '/approval-notifications/';
 }

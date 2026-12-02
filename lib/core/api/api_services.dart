@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:ishaar/core/constant/endpoint.dart';
+import 'package:ishaar/model/approval/respons_approval.dart';
 import 'package:ishaar/model/login/request_login.dart';
 import 'package:ishaar/model/login/response_login.dart';
 import 'package:ishaar/model/notifications/respons/respons_notification.dart';
@@ -35,4 +36,7 @@ abstract class ApiService {
   Future<ResponsSheduledNotificaions> getScheduledNotifications({
     @Query('page') required int page,
   });
+
+  @GET(Endpoint.approvalNotifications)
+  Future<ResponsApproval> getApprovalNotifications();
 }
