@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ishaar/core/routes/app_pages.dart';
+import 'package:ishaar/features/approval/view/approval_screen.dart';
 import 'package:ishaar/features/lang/view/language_screen.dart';
 import 'package:ishaar/features/login/view/login_sereen.dart';
 import 'package:ishaar/features/main/view/main_screen.dart';
@@ -76,6 +77,12 @@ class AppRoutes {
         return MaterialPageRoute(
           builder: (context) {
             return SettingScreen();
+          },
+        );
+      case AppPages.approvalScreen:
+        return MaterialPageRoute(
+          builder: (context) {
+            return ApprovalScreen();
           },
         );
 

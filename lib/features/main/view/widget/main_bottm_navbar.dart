@@ -65,6 +65,11 @@ class MainBottomNavBar extends StatelessWidget {
                     selectedIcon: Icon(Icons.notifications_active_outlined),
                     label: 'Notification',
                   ),
+                  NavigationDestination(
+                    icon: Icon(Icons.approval),
+                    selectedIcon: Icon(Icons.approval_outlined),
+                    label: 'Approval',
+                  ),
                 ],
               ),
             ),

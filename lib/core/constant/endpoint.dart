@@ -5,4 +5,8 @@ class Endpoint {
   static const String notifications = '/notifications/';
   static const String scheduledNotifications = '/scheduled-notifications/';
   static const String approvalNotifications = '/approval-notifications/';
+  static const String approveApprovalNotification =
+      '/approval-notifications/{id}/approve';
+  static const String rejectApprovalNotification =
+      '/approval-notifications/{id}/reject';
 }

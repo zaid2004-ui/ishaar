@@ -10,4 +10,5 @@ class AppPages {
   static const String settingScreen = 'SettingScreen';
   static const String themeScreen = 'ThemeScreen';
   static const String languageScreen = 'LanguageScreen';
+  static const String approvalScreen = 'ApprovalScreen';
 }
